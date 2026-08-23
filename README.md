@@ -1,48 +1,45 @@
-# AI-Assisted Analytics for Executives
+# Agentic AI for Executives — Session Materials
 
-Materials for the Haas Executive Education session on **May 12, 2026**.
-
-This repository hosts two hands-on exercises that demonstrate how Claude
-Code can serve as an executive's research analyst, briefing partner, and
-red team — for things executives actually do: synthesizing across many
-documents, stress-testing what their teams bring them, drafting board
-communications, and pulling external intelligence into internal decisions.
+Materials for Haas Executive Education hands-on sessions on agentic AI
+tools. Built to work with **Claude Code** and **OpenAI Codex**.
 
 ---
 
-## The two exercises
+## Current session — August 27, 2026
 
-### [Exercise 1 — Strategic Review](exercise_1_strategic_review/)
+### [The Morning Brief](morning_brief/)
 
-You're the new CEO of a mid-cap public B2B SaaS company. The annual board
-strategic review is in two weeks. Your team has handed you ~50 pages of
-briefing materials. **In 25 minutes**, use Claude Code to synthesize where
-the company stands, identify the three biggest issues, generate at least
-one chart, and draft your opening board statement as a polished Word
-document.
+You're the CEO. Overnight, eight items landed in your inbox — board
+pressure, a renewal at risk, a retention problem — on top of a data room
+you've never had time to read. One pasted prompt turns an AI agent into
+your chief-of-staff briefing engine: it reads everything, triages, writes
+a five-minute spoken brief, and reads it to you in a real voice. Then it
+interviews you and rebuilds the brief as yours.
 
-### [Exercise 2 — Competitive Strategy with Web](exercise_2_competitive_strategy/)
+Everything you need — the prompt included — is on the
+[morning_brief](morning_brief/) page.
 
-Six weeks later. Investor Day is in two weeks. You have to publicly
-declare what your company *is* for the next three years. **In 25 minutes**,
-use Claude Code to scan the web for what four real public competitors are
-saying about their AI strategy, combine with internal data, recommend a
-position, and produce an Investor Day positioning memo with a competitive
-landscape table.
+---
+
+## Previous session — May 12, 2026
+
+Two 25-minute Claude Code exercises around the same fictional company:
+
+- **[Exercise 1 — Strategic Review](exercise_1_strategic_review/):**
+  synthesize ~50 pages of board materials into the three biggest issues,
+  a chart, and an opening board statement.
+- **[Exercise 2 — Competitive Strategy with Web](exercise_2_competitive_strategy/):**
+  scan four real competitors' public AI positioning and produce an
+  Investor Day positioning memo.
 
 ---
 
 ## Before the session
 
-You'll need:
-
-- **Claude Code installed and working** on your laptop. (Setup guide
-  shared separately by Mathijs.)
-- That's it. No git, no GitHub account, no special tools.
-
-Each exercise has a downloadable zip with all the data files you'll work
-with. Instructions for how to download and what to do are on each
-exercise page above.
+- **An agentic AI tool installed and working** on your laptop: Claude Code
+  (Claude Pro) or Codex (ChatGPT Plus). Setup guides are shared separately.
+- That's it. No git, no GitHub account, no special tools — the agent
+  handles the rest.
 
 ---
 

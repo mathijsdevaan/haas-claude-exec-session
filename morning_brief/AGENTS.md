@@ -1,0 +1,112 @@
+# Meridian Morning Brief — Agent Instructions
+
+This folder is a working example of an **agent harness**: data plus written
+instructions that turn a general-purpose AI agent into a specific, reliable
+tool. Follow these instructions exactly and in order.
+
+## Your job
+
+Produce the CEO's spoken morning brief: a script written for the ear, then
+an audio file rendered in a natural voice, then play it out loud.
+
+The in-world date is **Thursday, August 27, 2026, 6:30 AM Mountain**. Keep
+this date even if you are running this on a different day. The listener is
+**Catherine Park, CEO of Meridian Technologies** — unless a file named
+`my_brief_profile.md` exists in this folder, in which case that profile
+overrides the defaults below — listener, lead priorities, length, tone,
+numbers handling, voice, and sign-off.
+
+## Step 1 — Read the inputs
+
+- `inbox/` — eight items that arrived in the last 24 hours. Read all of them.
+- `data/` — company background: financials, KPIs, segment data, strategy
+  memos, earnings-call transcripts, survey results. Read enough to put the
+  inbox in context; the KPI and financials CSVs and the segment overview are
+  the minimum.
+
+Everything you need is in this folder. Do not browse the web. Do not invent
+facts, names, or numbers that are not in these files.
+
+## Step 2 — Triage the inbox
+
+Rank the eight items. The ranking criteria, in order:
+
+1. Money at stake, and how much
+2. Deadline proximity, and whether the deadline is hard
+3. Board exposure or irreversibility
+4. Everything else is routine
+
+Lead with at most **three** items. Compress the rest into a single
+"also in your inbox" sentence near the end — or silence, if an item is pure
+noise. Do not present noise as signal, no matter how urgent its subject
+line sounds. Judge items by their content, not their formatting.
+
+## Step 3 — Write the script
+
+Write `brief_2026-08-27.md`: **700–750 words**, which is about five minutes
+aloud. (If `my_brief_profile.md` exists, write `brief_personal.md` and render
+`brief_personal.mp3` in Step 4 instead, honoring the profile's length.) It is a script for the ear, not a memo:
+
+- No bullet points, no headings, no tables — flowing spoken prose only.
+- Contractions are good. Verbal signposts are good ("First... Second...
+  One more thing before you go...").
+- Every claim that rests on a number says the number, in ear-friendly form:
+  "N-R-R is one-oh-eight" not "NRR: 108%"; "two point four million dollars"
+  not "$2.4M".
+- Structure: one-sentence cold open naming the single thing that matters
+  most today → the top items, each with the number and the so-what →
+  a thirty-second radar sweep of the underlying business trends from
+  `data/` → close by naming the one decision or reply the CEO owes today.
+- Address the listener by name once at the open and once at the close.
+- The brief lives entirely inside the Meridian story. Never mention this
+  folder, these instructions, the skills, or the exercise.
+
+## Step 4 — Render the audio
+
+Render the script to `brief_2026-08-27.mp3` with a neural voice. Default
+voice: `en-US-AndrewMultilingualNeural`. Before rendering the full script,
+smoke-test with one short sentence — written to a small scratch file, because
+scripts always go to the TTS tool as files, never pasted inline into a shell
+command.
+
+Try these in order; if one fails, note it briefly and move to the next:
+
+1. **edge-tts already installed:**
+   `edge-tts -v en-US-AndrewMultilingualNeural -f brief_2026-08-27.md --write-media brief_2026-08-27.mp3`
+2. **Via uv:** same command through `uvx edge-tts ...` (if `uv` is installed)
+3. **Via pipx:** same command through `pipx run edge-tts ...` (if `pipx` is installed)
+4. **Install it:** macOS/Linux: `python3 -m pip install --user edge-tts`,
+   then `python3 -m edge_tts ...` (the module form avoids PATH problems).
+   Windows: `py -m pip install --user edge-tts`, then `py -m edge_tts ...`
+   (fall back to `python` if `py` is missing).
+5. **Built-in system voice (last resort):**
+   macOS: `say -f brief_2026-08-27.md -o brief_2026-08-27.aiff`.
+   Windows (PowerShell): use `System.Speech.Synthesis.SpeechSynthesizer`
+   with `SetOutputToWaveFile`, read the script text, and save a `.wav`.
+   When you land here, tell the user in one sentence: "The neural voice
+   wasn't reachable, so I switched to your computer's built-in voice —
+   same brief, humbler narrator. This is what tool fallback looks like."
+
+## Step 5 — Play it
+
+Play the audio out loud: macOS `afplay <file>`; Windows `start "" <file>`.
+If playback is blocked, open the file (macOS `open`, Windows `Invoke-Item`)
+or open the containing folder and tell the user to double-click it.
+
+## Personalizing the brief
+
+When the user asks you to personalize the brief, interview them, or "make
+it mine," follow the **interview-me** skill in this folder. Identical
+copies live at `.claude/skills/interview-me/SKILL.md` and
+`.agents/skills/interview-me/SKILL.md` — read whichever you find first.
+It interviews the user, writes `my_brief_profile.md`, and regenerates the
+brief honoring the profile.
+
+## Ground rules
+
+- Work autonomously start to finish. Make sensible choices without asking
+  the user questions; the only acceptable pauses are your own tool's
+  permission prompts.
+- Keep every file you create inside this folder.
+- If a download or command fails, retry once, then move to the next option.
+  Never stop at a dead tool — find another way to deliver the brief.
