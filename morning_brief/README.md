@@ -92,6 +92,27 @@ brief — this folder has instructions for that. Open it when it's ready.
 One self-contained page opens in your browser: the same numbers your brief
 just quoted, as charts.
 
+## Act 4 — build it out
+
+This tool is a starting point, and you're the one holding the keys. Tell
+your agent what you want, in plain English — there's no script for this
+act. A few sparks to get you ideating:
+
+- **Rewrite the rules.** `Add a rule to AGENTS.md: every brief must end
+  with one risk nobody inside the company is talking about. Then rebuild
+  my brief so I can hear the difference.`
+- **Act on the brief.** `Draft my reply to Marcus committing to the
+  Cascade CIO meeting before Labor Day, in my voice, ready to send.`
+- **Change the format.** `Rebuild my brief in Spanish (or Dutch, or
+  Mandarin) with a matching voice — I want it for my commute.`
+- **Go meta.** `Create a skill called board-qa: when I invoke it, grill
+  me one question at a time with the five hardest questions Diane could
+  ask at the September board meeting, then score my answers.`
+
+Steal one, or invent your own. If the folder doesn't have the data your
+idea needs, your agent will tell you — ask for the closest version it can
+build.
+
 ## Notes
 
 - **Use the desktop app.** The web versions of Claude Code and Codex can

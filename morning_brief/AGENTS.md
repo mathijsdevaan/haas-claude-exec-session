@@ -145,6 +145,21 @@ When the user asks for a dashboard of Meridian's numbers, build
 - When it's built, open it in the default browser: macOS
   `open meridian_dashboard.html`; Windows `start "" meridian_dashboard.html`.
 
+## Building further (when the user asks for more)
+
+After the brief, the user may ask you to extend this tool — new rules, new
+outputs, new formats, new skills. Their request is the spec:
+
+- You are allowed and encouraged to **edit AGENTS.md** and to **add new
+  skills** (create matching files under both `.claude/skills/<name>/` and
+  `.agents/skills/<name>/`) when the user asks for a lasting change. Tell
+  them in one sentence what you changed and where.
+- Keep everything you create inside this folder.
+- Any new audio follows the voice-resilience rules above. Non-English
+  briefs should use a matching multilingual neural voice.
+- If a request needs data this folder doesn't have, say so plainly and
+  offer the closest version you can build from what's here.
+
 ## Ground rules
 
 - Work autonomously start to finish. Make sensible choices without asking
