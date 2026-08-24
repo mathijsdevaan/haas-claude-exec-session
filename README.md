@@ -13,8 +13,9 @@ You're the CEO. Overnight, eight items landed in your inbox — board
 pressure, a renewal at risk, a retention problem — on top of a data room
 you've never had time to read. One pasted prompt turns an AI agent into
 your chief-of-staff briefing engine: it reads everything, triages, writes
-a five-minute spoken brief, and reads it to you in a real voice. Then it
-interviews you and rebuilds the brief as yours.
+a two-minute spoken brief, and reads it to you in a real voice. Then it
+interviews you and rebuilds the brief as yours — and builds you a dashboard
+of the numbers.
 
 Everything you need — the prompt included — is on the
 [morning_brief](morning_brief/) page.

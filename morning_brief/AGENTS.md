@@ -43,9 +43,10 @@ line sounds. Judge items by their content, not their formatting.
 
 ## Step 3 — Write the script
 
-Write `brief_2026-08-27.md`: **700–750 words**, which is about five minutes
+Write `brief_2026-08-27.md`: **290–310 words**, which is about two minutes
 aloud. (If `my_brief_profile.md` exists, write `brief_personal.md` and render
-`brief_personal.mp3` in Step 4 instead, honoring the profile's length.) It is a script for the ear, not a memo:
+`brief_personal.mp3` in Step 4 instead, honoring the profile's length.) It is
+a script for the ear, not a memo:
 
 - No bullet points, no headings, no tables — flowing spoken prose only.
 - Contractions are good. Verbal signposts are good ("First... Second...
@@ -53,10 +54,12 @@ aloud. (If `my_brief_profile.md` exists, write `brief_personal.md` and render
 - Every claim that rests on a number says the number, in ear-friendly form:
   "N-R-R is one-oh-eight" not "NRR: 108%"; "two point four million dollars"
   not "$2.4M".
-- Structure: one-sentence cold open naming the single thing that matters
-  most today → the top items, each with the number and the so-what →
-  a thirty-second radar sweep of the underlying business trends from
-  `data/` → close by naming the one decision or reply the CEO owes today.
+- Structure for the two-minute default: a one-sentence cold open naming
+  the single thing that matters most today → the top two or three items,
+  each with one number and one so-what → a one-sentence pulse on the
+  underlying trends from `data/` → close by naming the one decision or
+  reply the CEO owes today. Longer profile lengths expand each part —
+  never pad.
 - Address the listener by name once at the open and once at the close.
 - The brief lives entirely inside the Meridian story. Never mention this
   folder, these instructions, the skills, or the exercise.
@@ -65,11 +68,12 @@ aloud. (If `my_brief_profile.md` exists, write `brief_personal.md` and render
 
 Render the script to `brief_2026-08-27.mp3` with a neural voice. Default
 voice: `en-US-AndrewMultilingualNeural`. Before rendering the full script,
-smoke-test with one short sentence — written to a small scratch file, because
-scripts always go to the TTS tool as files, never pasted inline into a shell
-command.
+smoke-test the chosen voice with one short sentence — written to a small
+scratch file, because scripts always go to the TTS tool as files, never
+pasted inline into a shell command.
 
-Try these in order; if one fails, note it briefly and move to the next:
+**Toolchain** — try these in order; if one fails, note it briefly and move
+to the next:
 
 1. **edge-tts already installed:**
    `edge-tts -v en-US-AndrewMultilingualNeural -f brief_2026-08-27.md --write-media brief_2026-08-27.mp3`
@@ -79,13 +83,29 @@ Try these in order; if one fails, note it briefly and move to the next:
    then `python3 -m edge_tts ...` (the module form avoids PATH problems).
    Windows: `py -m pip install --user edge-tts`, then `py -m edge_tts ...`
    (fall back to `python` if `py` is missing).
-5. **Built-in system voice (last resort):**
-   macOS: `say -f brief_2026-08-27.md -o brief_2026-08-27.aiff`.
-   Windows (PowerShell): use `System.Speech.Synthesis.SpeechSynthesizer`
-   with `SetOutputToWaveFile`, read the script text, and save a `.wav`.
+5. **Built-in system voice (last resort — see the resilience rules below
+   before using this):** macOS: run `say -v '?'`, prefer an en-US voice
+   marked Premium or Enhanced, else use Samantha:
+   `say -v Samantha -f brief_2026-08-27.md -o brief_2026-08-27.aiff`.
+   Never use bare `say` with the system-default voice. Windows
+   (PowerShell): `System.Speech.Synthesis.SpeechSynthesizer` with
+   `SetOutputToWaveFile`; select a specific installed en-US voice by name.
    When you land here, tell the user in one sentence: "The neural voice
    wasn't reachable, so I switched to your computer's built-in voice —
    same brief, humbler narrator. This is what tool fallback looks like."
+
+**Voice resilience — a later brief must never sound worse than an earlier
+one:**
+
+- If the chosen voice fails or times out: wait about 15 seconds, retry
+  once. If it still fails, stay on the neural service and rotate voices —
+  try `en-US-EmmaMultilingualNeural`, then
+  `en-US-AndrewMultilingualNeural` — and tell the user in one sentence
+  which voice you ended up using and why.
+- If a neural voice has already produced audio in this session, reuse that
+  exact toolchain for every later render, changing only the voice name.
+- The built-in system voice is allowed ONLY if no neural render has
+  succeeded in this session at all.
 
 ## Step 5 — Play it
 
@@ -101,6 +121,29 @@ copies live at `.claude/skills/interview-me/SKILL.md` and
 `.agents/skills/interview-me/SKILL.md` — read whichever you find first.
 It interviews the user, writes `my_brief_profile.md`, and regenerates the
 brief honoring the profile.
+
+## The dashboard (when the user asks for one)
+
+When the user asks for a dashboard of Meridian's numbers, build
+`meridian_dashboard.html` in this folder — ONE self-contained file:
+
+- **No external resources of any kind.** No CDN scripts, no web fonts, no
+  remote images, no fetches. Everything inline (HTML + CSS + JS); draw the
+  charts with inline SVG or canvas. The file must work with wifi off.
+- Read the numbers from `data/meridian_financials_2022_2025.csv`,
+  `data/meridian_kpis_2024.csv`, and `data/meridian_segments_overview.md`,
+  and hard-code the parsed values into the file — nothing loads at runtime.
+- Top row: four headline cards — latest-quarter revenue, ARR, overall NRR,
+  and cash. Below them, four charts: (1) revenue and ARR by quarter,
+  2022–2025; (2) NRR by segment — enterprise, mid-market, SMB; (3) AI
+  Copilot paying seats; (4) cash and operating margin.
+- Title: "Meridian CEO Cockpit — prepared for [listener]", using the name
+  from `my_brief_profile.md` if it exists, else Catherine Park. Show the
+  in-world date. Label axes and mark the latest value on each chart.
+- Style: clean executive look — light background, dark-blue and gold
+  accents, readable at a glance.
+- When it's built, open it in the default browser: macOS
+  `open meridian_dashboard.html`; Windows `start "" meridian_dashboard.html`.
 
 ## Ground rules
 

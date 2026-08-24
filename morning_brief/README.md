@@ -1,11 +1,43 @@
 # The Morning Brief
 
-It's 6:30 AM. You're the CEO of Meridian Technologies. Eight things arrived
-overnight, and there's a data room you've never had time to read. In the
-next few minutes, an AI agent will read all of it, decide what matters,
-write you a five-minute spoken briefing, and read it to you in a real voice.
+It's 6:30 AM. Eight things arrived overnight, and there's a data room you've
+never had time to read. In the next few minutes, an AI agent will read all of
+it, decide what matters, write you a two-minute spoken briefing, and read it
+to you in a real voice. Then it will interview you and rebuild the brief as
+yours — and turn the numbers into a dashboard.
 
-## Run it
+## Who you are
+
+**Catherine Park, CEO of Meridian Technologies** (NASDAQ: MRDN) — a B2B
+software company selling project-management tools to businesses. Boulder,
+Colorado. About 2,400 employees, about $400 million in revenue last year.
+You took over eighteen months ago and are midway through repositioning the
+company around AI agents. It is **Thursday, August 27, 6:30 AM**, and the
+board meets in two weeks.
+
+People you'll hear about:
+
+| Name | Role |
+|---|---|
+| Diane Okafor | Chair of the board |
+| David Hoyt | CFO |
+| Priya Chen | Chief of staff |
+| Sofia Grant | GM, Enterprise |
+| Marcus Webb | Enterprise customer success |
+| Jonas Meyer | VP Agent Platform (co-founder of Helio Labs, which you acquired) |
+| Tara Linwood | Head of investor relations |
+
+Competitors: Asana, Monday.com, Smartsheet, Atlassian.
+
+Four terms you'll hear:
+**ARR** — annual recurring revenue, the subscription run-rate.
+**NRR** — net revenue retention: what last year's customers spend this year
+(above 100 = existing customers grow).
+**Logo churn** — the share of customers who leave each year.
+**CAC payback** — months of revenue it takes to earn back the cost of
+winning a customer.
+
+## Act 1 — run it
 
 Open **Claude Code** or **Codex** in the desktop app, start in an empty
 folder (or any folder you use for this session), and paste this prompt:
@@ -34,7 +66,7 @@ Meridian Technologies — get me my morning brief. Work autonomously, make
 sensible choices without asking me, and finish by playing the audio out loud.
 ```
 
-## Then make it yours
+## Act 2 — make it yours
 
 When the first brief has played, paste:
 
@@ -43,8 +75,20 @@ Now interview me and rebuild this brief for me personally — this folder
 has instructions for that.
 ```
 
-Answer the questions. Your next brief will sound like it was made for you —
-because it was.
+Answer the questions. Your next brief will use your name, your seat at the
+Meridian table, your priorities, your length, and your voice.
+
+## Act 3 — see it, not just hear it
+
+Then paste:
+
+```
+Now build me a dashboard of Meridian's numbers I can glance at after the
+brief — this folder has instructions for that. Open it when it's ready.
+```
+
+One self-contained page opens in your browser: the same numbers your brief
+just quoted, as charts.
 
 ## Notes
 
@@ -52,9 +96,11 @@ because it was.
   write the brief but can't play audio on your machine.
 - No accounts, no git, no installs required up front — the agent handles
   everything, including the text-to-speech tooling.
-- If the voice comes out robotic, that's the fallback narrator: the neural
-  voice service wasn't reachable, so your agent adapted. The brief is the
-  same.
+- If the voice comes out robotic, that's the last-resort fallback: the
+  neural voice service wasn't reachable at all. The agent is instructed to
+  retry and switch neural voices before ever letting that happen.
+- The dashboard is one HTML file with zero internet dependencies — it works
+  with wifi off.
 - What's in here: `inbox/` (what arrived overnight), `data/` (the company's
   numbers, memos, and transcripts), and `AGENTS.md` (the instructions your
   agent follows — worth reading after you've heard the brief).
