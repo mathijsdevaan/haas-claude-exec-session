@@ -1,10 +1,12 @@
 # The Morning Brief
 
 It's 6:30 AM. Eight things arrived overnight, and there's a data room you've
-never had time to read. In the next few minutes, an AI agent will read all of
-it, decide what matters, write you a two-minute spoken briefing, and read it
-to you in a real voice. Then it will interview you and rebuild the brief as
-yours — and turn the numbers into a dashboard.
+never had time to read. In the next few minutes, you will be instructing an
+AI agent to read all of it, decide what matters, write you a two-minute
+spoken briefing, and read it to you in a real voice. Then you will tell it
+to interview you and rebuild the brief as yours — and to turn the numbers
+into a dashboard. And that is just the start: you can put agents to work to
+further build out this tool to make it match your preferences.
 
 ## Who you are
 

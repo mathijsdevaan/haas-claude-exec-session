@@ -11,11 +11,12 @@ tools. Built to work with **Claude Code** and **OpenAI Codex**.
 
 You're the CEO. Overnight, eight items landed in your inbox — board
 pressure, a renewal at risk, a retention problem — on top of a data room
-you've never had time to read. One pasted prompt turns an AI agent into
-your chief-of-staff briefing engine: it reads everything, triages, writes
-a two-minute spoken brief, and reads it to you in a real voice. Then it
-interviews you and rebuilds the brief as yours — and builds you a dashboard
-of the numbers.
+you've never had time to read. With one pasted prompt, you put an AI agent
+to work as your chief-of-staff briefing engine: it reads everything,
+triages, writes a two-minute spoken brief, and reads it to you in a real
+voice. Then you tell it to interview you and rebuild the brief as yours —
+and to build you a dashboard of the numbers. From there, you can keep
+putting agents to work until the tool matches your preferences.
 
 Everything you need — the prompt included — is on the
 [morning_brief](morning_brief/) page.
