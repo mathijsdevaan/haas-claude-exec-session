@@ -7,7 +7,12 @@ tools. Built to work with **Claude Code** and **OpenAI Codex**.
 
 ## Current session — August 27, 2026
 
-### [The Morning Brief](morning_brief/)
+### [The Morning Brief](https://github.com/mathijsdevaan/meridian-morning-brief)
+
+**Moved to its own repository** so the download contains only the current
+exercise: [github.com/mathijsdevaan/meridian-morning-brief](https://github.com/mathijsdevaan/meridian-morning-brief)
+— exercise page at
+[mathijsdevaan.github.io/meridian-morning-brief](https://mathijsdevaan.github.io/meridian-morning-brief/).
 
 You're the CEO. Overnight, eight items landed in your inbox — board
 pressure, a renewal at risk, a retention problem — on top of a data room
@@ -19,7 +24,7 @@ and to build you a dashboard of the numbers. From there, you can keep
 putting agents to work until the tool matches your preferences.
 
 Everything you need — the prompt included — is on the
-[morning_brief](morning_brief/) page.
+[exercise page](https://mathijsdevaan.github.io/meridian-morning-brief/).
 
 ---
 
